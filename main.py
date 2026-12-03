@@ -1,6 +1,7 @@
 # main.py -- "Sum up 3 December's world news in one image"
-# Full front page: masthead, timeline band, 40 numbered stories
-# (8 illustrated), a dotted world map, the day in numbers, date check.
+# One full front page: a masthead, a UTC timeline band, and 40 numbered
+# stories (8 of them illustrated), plus a dotted world map, the day in
+# numbers, and a closing date check.
 #
 # Pure Python 3 standard library. Glyph outlines from the real free fonts
 # DejaVu Serif / DejaVu Serif Bold / DejaVu Sans / DejaVu Sans Bold
@@ -585,9 +586,9 @@ NUMBERS = [
 
 
 # --------------------------------------------------------- illustrations
-# Each illustration is drawn on its own panel canvas (internal pixels,
-# local coordinates) and blitted onto the page, so art can never spill
-# outside its box.
+# Every illustration is first drawn on a private panel canvas (internal
+# pixels, local coordinates) and only then blitted onto the page, which
+# guarantees the artwork stays inside its own box.
 SKY = (213, 231, 240)
 SEA = (43, 102, 134)
 SEA_D = (33, 82, 110)
@@ -809,9 +810,9 @@ ILL = {2: ill_kyiv, 3: ill_embassy, 4: ill_nepal, 5: ill_elnino,
 
 
 # ----------------------------------------------------------------- map
-# Dotted world map: land spans on a 3-degree grid.
-# Row r covers latitude centre 67.5 - 3r; column c covers longitude
-# centre -166.5 + 3c. Spans are (first col, last col) of land.
+# The dotted world map is a table of land spans on a 3-degree grid:
+# row r is centred on latitude 67.5 - 3r, column c on longitude
+# -166.5 + 3c, and each span gives the (first, last) land columns.
 MAP_SPANS = {
     0: [(1, 7), (14, 20), (23, 30), (40, 46), (60, 70), (74, 90),
         (95, 112), (115, 119)],
